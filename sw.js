@@ -1,9 +1,9 @@
-const prefix='veilbreak-'+self.registration.scope, version=prefix+'1.94';
+const prefix='veilbreak-'+self.registration.scope, version=prefix+'2.22';
 const files=['index.html','manifest.webmanifest','icon180.png','icon192.png','icon512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const cache=await caches.open(version);
-  const page=await fetch('./index.html?v=1.94',{cache:'reload'});
-  if(!page.ok||!(await page.clone().text()).includes('<title>Veilbreak 1.94 '))throw Error('Version mismatch');
+  const page=await fetch('./index.html?v=2.22',{cache:'reload'});
+  if(!page.ok||!(await page.clone().text()).includes('<title>Veilbreak 2.22 '))throw Error('Version mismatch');
   await cache.addAll(files.slice(1).map(f=>new Request(f,{cache:'reload'})));
   await cache.put('index.html',page);
   await self.skipWaiting();
